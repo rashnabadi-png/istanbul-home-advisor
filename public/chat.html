@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Istanbul Home Advisor</title>
+<title>Foresight Advisor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Jost:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one conversation column, like a messaging app; answers are tapped as reply chips, projects appear inside the chat only when the advisor has enough to recommend. */
 :root{
-  --bg:#EEF3F4; --surface:#FFFFFF; --sunk:#E3EBEE; --ink:#13212B; --muted:#5A6B76; --line:#D3DDE1;
-  --accent:#1D4E9E; --accent-ink:#FFFFFF; --tile:#0F7F80; --warn:#9A5400; --warn-bg:#FBEFD9; --risk:#A1302B; --risk-bg:#F8E1DF; --ok:#1E6B3C; --ok-bg:#DDF1E3;
-  --f-display:"Young Serif",Georgia,"Times New Roman",serif; --f-body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#F6F4EE; --surface:#FFFFFF; --sunk:#ECE9DF; --ink:#1D2418; --muted:#525A4A; --line:#E2DED2;
+  --accent:#2D3F1D; --accent-ink:#FFFFFF; --tile:#4F6B3A; --warn:#9A5400; --warn-bg:#FBEFD9; --risk:#A1302B; --risk-bg:#F8E1DF; --ok:#1E6B3C; --ok-bg:#DDF1E3;
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif; --f-body:"Jost","Vazirmatn",system-ui,-apple-system,"Segoe UI",sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0E171D; --surface:#15212A; --sunk:#1C2B35; --ink:#E6EEF2; --muted:#93A6B2; --line:#2A3B46;
-  --accent:#7EA8F2; --accent-ink:#0B1726; --tile:#4FC0BE; --warn:#F0B661; --warn-bg:#3A2B12; --risk:#F2928B; --risk-bg:#3D1C1A; --ok:#7FD39D; --ok-bg:#163423; color-scheme:dark}}
+  --bg:#11180D; --surface:#1A2414; --sunk:#222E1B; --ink:#ECEDE6; --muted:#A3AB98; --line:#2F3B27;
+  --accent:#B9C9A3; --accent-ink:#11180D; --tile:#9DBB85; --warn:#F0B661; --warn-bg:#3A2B12; --risk:#F2928B; --risk-bg:#3D1C1A; --ok:#7FD39D; --ok-bg:#163423; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E171D; --surface:#15212A; --sunk:#1C2B35; --ink:#E6EEF2; --muted:#93A6B2; --line:#2A3B46;
-  --accent:#7EA8F2; --accent-ink:#0B1726; --tile:#4FC0BE; --warn:#F0B661; --warn-bg:#3A2B12; --risk:#F2928B; --risk-bg:#3D1C1A; --ok:#7FD39D; --ok-bg:#163423; color-scheme:dark}
+  --bg:#11180D; --surface:#1A2414; --sunk:#222E1B; --ink:#ECEDE6; --muted:#A3AB98; --line:#2F3B27;
+  --accent:#B9C9A3; --accent-ink:#11180D; --tile:#9DBB85; --warn:#F0B661; --warn-bg:#3A2B12; --risk:#F2928B; --risk-bg:#3D1C1A; --ok:#7FD39D; --ok-bg:#163423; color-scheme:dark}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
 *{box-sizing:border-box}
@@ -74,9 +74,9 @@ html.embed header .brand{display:none}html.embed header{padding-block:10px 8px;f
 .foot a.privacy{color:var(--muted);white-space:nowrap}
 
 /* ===== Friendlier look (Nov 2026): avatar beside the advisor, soft bubbles, roomy reply chips, pill composer ===== */
-:root{--av:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232A64C4'/%3E%3Cstop offset='1' stop-color='%230F7F80'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='32' fill='url(%23g)'/%3E%3Cpath d='M17 44V30l15-11 15 11v14H37v-8H27v8z' fill='%23fff'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23F2B76B' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E");--grad:linear-gradient(135deg,#2A64C4,#0F7F80);--soft:#E4F1F1;--shadow:0 6px 20px -12px rgba(15,35,64,.35)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#163234;--shadow:0 6px 20px -12px rgba(0,0,0,.8)}}
-:root[data-theme="dark"]{--soft:#163234;--shadow:0 6px 20px -12px rgba(0,0,0,.8)}
+:root{--av:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232D3F1D'/%3E%3Cg transform='translate%2821.2 11%29 scale%281.08%29' fill='%23F4F1E8'%3E%3Crect x='9.1' y='5' width='1.8' height='32'/%3E%3Crect x='5.6' y='14' width='1.8' height='23'/%3E%3Crect x='12.6' y='14' width='1.8' height='23'/%3E%3Crect x='2.2' y='22' width='1.8' height='15'/%3E%3Crect x='16' y='22' width='1.8' height='15'/%3E%3Ccircle cx='10' cy='2' r='1.6'/%3E%3C/g%3E%3C/svg%3E");--grad:#2D3F1D;--soft:#E4EADB;--shadow:0 6px 20px -12px rgba(15,35,64,.35)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--soft:#24331C;--shadow:0 6px 20px -12px rgba(0,0,0,.8)}}
+:root[data-theme="dark"]{--soft:#24331C;--shadow:0 6px 20px -12px rgba(0,0,0,.8)}
 body{background:var(--bg)}
 .log{gap:10px;padding-block:14px 10px;scroll-behavior:smooth}
 .welcome{display:grid;justify-items:center;text-align:center;gap:6px;padding:10px 8px 14px;color:var(--muted);font-size:.84rem}
@@ -129,7 +129,7 @@ header{border-bottom:0}
 .recs.locked{margin:0;filter:blur(7px) saturate(.8);opacity:.75;pointer-events:none;user-select:none;max-height:340px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
 .recs.locked + .gatebox{position:absolute;inset-inline:6%;top:24px}
 .gatebox{background:var(--surface);border-radius:20px;box-shadow:0 22px 50px -20px rgba(15,35,64,.55);padding:20px 20px 16px;display:grid;gap:10px;justify-items:center;text-align:center;border:1px solid var(--line)}
-.gico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#1D4E9E,#2A9D8F);color:#fff}
+.gico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#2D3F1D;color:#fff}
 .gico svg{width:22px;height:22px}
 .gatebox h3{margin:0;font-size:1.08rem;line-height:1.3}
 .gatebox ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:.88rem;color:var(--muted);text-align:start}
@@ -149,7 +149,7 @@ header{border-bottom:0}
 <body>
 <div class="app">
   <header>
-    <div class="brand"><h1 id="brandName">Istanbul Home Advisor</h1><span id="tagline">New-build homes for international buyers</span></div>
+    <div class="brand"><h1 id="brandName">Foresight Advisor</h1><span id="tagline">New-build homes for international buyers</span></div>
     <div class="spacer"></div>
     <div class="lang" id="lang" aria-label="Language"></div>
     <span class="userchip" id="userChip" hidden></span>
@@ -170,7 +170,7 @@ header{border-bottom:0}
 
 <script>
 /* ===== Configuration: edit these ===== */
-const CONFIG = { brand:"Istanbul Home Advisor", whatsapp:"", dataCheckedOn:"November 2026" };
+const CONFIG = { brand:"Foresight Advisor", whatsapp:"", dataCheckedOn:"November 2026" };
 
 /* ===== Legal & buying knowledge base (owner-approved text; dated) ===== */
 const KB_CHECKED = "1 November 2026";
@@ -847,7 +847,7 @@ function moreLocal(p){
 }
 function restart(){
   for (const k of Object.keys(A)) delete A[k]; turns.length = 0; window._ranked = null; window._shown = 0; leadI = -1; lead = {};
-  $("#log").innerHTML = `<div class="welcome" aria-hidden="true"><i></i><b>${esc(CONFIG.brand || "Istanbul Home Advisor")}</b><span>English · Türkçe · العربية · فارسی · Русский</span></div>`; setPh(); go("start");
+  $("#log").innerHTML = `<div class="welcome" aria-hidden="true"><i></i><b>${esc(CONFIG.brand || "Foresight Advisor")}</b><span>English · Türkçe · العربية · فارسی · Русский</span></div>`; setPh(); go("start");
 }
 function applyLang(code, announce){
   L = code; const rtl = L==="ar" || L==="fa";

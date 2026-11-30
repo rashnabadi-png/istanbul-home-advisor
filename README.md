@@ -1,6 +1,6 @@
-# Istanbul Home Advisor — website + chat bot
+# Foresight — website + AI advisor (foresight.estate)
 
-**Website** (`public/index.html`, the homepage at istanbulhomeadvisor.com): an immersive scroll journey (dive from a map of Istanbul onto the Bosphorus, golden hour turning to night, then pull back through a living-room window: "this could be your view"), an interactive district map with approved-project counts per district, services, featured projects (pulled live from the
+**Website** (`public/index.html`, the homepage at foresight.estate): an immersive scroll journey (dive from a map of Istanbul onto the Bosphorus, golden hour turning to night, then pull back through a living-room window: "this could be your view"), an interactive district map with approved-project counts per district, services, featured projects (pulled live from the
 same approved data as the bot), how it works, FAQ, contact, all in the same 5 languages. Every "Ask the advisor" button, and
 "Ask about this project" on each card, opens the bot in a chat panel (full screen on phones). The site's language choice is passed to
 the bot. WhatsApp button appears once `WHATSAPP_NUMBER` is set in Vercel.
@@ -31,18 +31,18 @@ Buyer's browser ──► public/index.html (website) ──panel──► publi
 4. **Vercel** — Add New → Project → import the repository → Framework preset "Other" → before deploying, add the
    environment variables from `.env.example` (paste the whole JSON file as `GOOGLE_SERVICE_ACCOUNT`) → Deploy.
 5. Fill in the [brackets] in `public/privacy.html` and have a lawyer check it.
-6. Domain: Vercel → Project → Settings → Domains → add `istanbulhomeadvisor.com` and `www.istanbulhomeadvisor.com`, then copy the DNS records Vercel shows into your domain registrar. Set `ALLOWED_ORIGINS` to `https://istanbulhomeadvisor.com,https://www.istanbulhomeadvisor.com`.
+6. Domain: Vercel → Project → Settings → Domains → add `foresight.estate` and `www.foresight.estate`, then copy the DNS records Vercel shows into your domain registrar. Set `ALLOWED_ORIGINS` to `https://foresight.estate,https://www.foresight.estate`.
 
 ## Visitor accounts (Sign in with Google, free)
 Before the advisor shows matching projects, visitors create an account with one tap on Google. Each account becomes a row
 in the sheet's **Users** tab (email, name, language, goal, answers, sign-in count). Leads from signed-in visitors carry their
 account email in column M of **Leads**. Until `GOOGLE_CLIENT_ID` is set, the chat shows matches without asking to sign in.
 1. https://console.cloud.google.com → pick the same project as the service account.
-2. **APIs & Services → OAuth consent screen**: External, app name "Istanbul Home Advisor", support email, logo optional,
-   authorised domain `istanbulhomeadvisor.com`, privacy policy `https://istanbulhomeadvisor.com/privacy.html`. Scopes: only the
+2. **APIs & Services → OAuth consent screen**: External, app name "Foresight", support email, logo optional,
+   authorised domain `foresight.estate`, privacy policy `https://foresight.estate/privacy.html`. Scopes: only the
    default email, profile, openid. Then **Publish app** (no Google review is needed for these basic scopes).
 3. **Credentials → Create credentials → OAuth client ID → Web application**. Authorised JavaScript origins:
-   `https://istanbulhomeadvisor.com`, `https://www.istanbulhomeadvisor.com`, your `https://YOUR-APP.vercel.app`.
+   `https://foresight.estate`, `https://www.foresight.estate`, your `https://YOUR-APP.vercel.app`.
    No redirect URI is needed.
 4. Copy the **Client ID** (ends in `.apps.googleusercontent.com`) → Vercel → Environment Variables → `GOOGLE_CLIENT_ID` → Redeploy.
 5. Optional: `SESSION_SECRET` (any long random text) signs the login cookie; without it a secret is derived from the service account key.
@@ -50,7 +50,7 @@ account email in column M of **Leads**. Until `GOOGLE_CLIENT_ID` is set, the cha
 ## Satellite map key (Esri, free tier)
 1. Sign up free at https://location.arcgis.com (no card needed for the free tier: 2 million map tiles a month).
 2. Create an API key: Developer credentials → New item → API key. Under privileges tick **Basemaps** only.
-   Under allowed referrers add `https://istanbulhomeadvisor.com`, `https://www.istanbulhomeadvisor.com` and your `*.vercel.app` address.
+   Under allowed referrers add `https://foresight.estate`, `https://www.foresight.estate` and your `*.vercel.app` address.
 3. Vercel → Project → Settings → Environment Variables → add `ESRI_API_KEY` = the key → Redeploy.
 Without a payment method Esri never charges; if the free tiles ran out, the map imagery would pause until the next month.
 

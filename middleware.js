@@ -14,7 +14,7 @@ async function digest(code) {
 
 const page = (wrong) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Private preview</title>
-<style>:root{--bg:#EEF3F4;--s:#fff;--i:#13212B;--m:#5A6B76;--l:#D3DDE1;--a:#1D4E9E}
+<style>:root{--bg:#F6F4EE;--s:#fff;--i:#1D2418;--m:#525A4A;--l:#E2DED2;--a:#2D3F1D}
 @media (prefers-color-scheme:dark){:root{--bg:#0E171D;--s:#15212A;--i:#E6EEF2;--m:#93A6B2;--l:#2A3B46;--a:#7EA8F2;color-scheme:dark}}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--i);font:16px/1.5 system-ui,sans-serif}
 form{background:var(--s);border:1px solid var(--l);border-radius:14px;padding:24px;width:min(340px,calc(100vw - 32px))}
