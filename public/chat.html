@@ -434,7 +434,7 @@ const EN = {
   "proj_notfound": "I couldn't find \"{q}\" in our list. It may be spelled differently — an agent can check it for you. Meanwhile, shall I suggest similar projects?",
   "proj_yes": "Yes — {name} is one of the projects we offer.",
   "proj_pending": "{name} is on our list, and an agent is confirming its latest details. Would you like them to send you the information?",
-  "proj_t2": "{name} isn't one of the projects we're currently offering. I can suggest similar homes that we can help you buy — would you like that?",
+  "proj_t2": "{name} is an existing project, but it isn't in active sales from the developer right now, so only 2nd-hand (resale) units may be available. An agent can check resale options for you, or I can show you similar projects that are on sale now. What would you like?",
   "proj_t3": "We don't currently work on {name}, but I can suggest current alternatives. Shall we?",
   "a_flow_q": "Yes, ask me a few questions",
   "a_askproj": "Ask a question about it",
@@ -648,7 +648,7 @@ function projectAnswer(q){
   if (h.tier===1){ const p = P.find(x=>x.id===h.id);
     if (p){ addMsg("bot", t("proj_yes",{name:p.name}) + (L==="en" && p.desc ? "\n\n"+p.desc : "")); showCards([{p, s:0, why:[]}]); setReplies([["a_askproj","askproj"],["a_similar","flow"],["card_prices","lead"]]); return; }
     addMsg("bot", t("proj_pending",{name:h.name})); }
-  else addMsg("bot", t(h.tier===2 ? "proj_t2" : "proj_t3", {name:h.name}));
+  else addMsg("bot", t("proj_t2", {name:h.name}));
   setReplies([["a_alts","flow"],["a_agent","lead"]]);
 }
 function legalAnswer(topic){
@@ -743,7 +743,7 @@ function lookupName(q){
   P.forEach(p => { if (hit(p.name)||hit(p.listName)) out.push({tier:1,id:p.id,name:p.name}); });
   NAMES.tier1x.forEach(([id,name]) => { if (hit(name)) out.push({tier:1,id,name}); });
   NAMES.tier2.forEach(([id,name]) => { if (hit(name)) out.push({tier:2,id,name}); });
-  NAMES.tier3.forEach(([id,name]) => { if (hit(name)) out.push({tier:3,id,name}); });
+  (NAMES.tier3||[]).forEach(([id,name]) => { if (hit(name)) out.push({tier:2,id,name}); });
   return out.slice(0,8);
 }
 

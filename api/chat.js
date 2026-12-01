@@ -17,8 +17,11 @@ function lookupName(d, q) {
   const out = [];
   d.projects.forEach((p) => { if (hit(p.name) || hit(p.listName)) out.push({ tier: 1, id: p.id, name: p.name }); });
   d.names.tier1x.forEach(([id, name]) => { if (hit(name)) out.push({ tier: 1, id, name, note: "details being confirmed by an agent" }); });
-  d.names.tier2.forEach(([id, name]) => { if (hit(name)) out.push({ tier: 2, id, name }); });
-  d.names.tier3.forEach(([id, name]) => { if (hit(name)) out.push({ tier: 3, id, name }); });
+  d.names.tier2.forEach(([id, name, district, developer, status, description]) => {
+    if (hit(name)) out.push({ tier: 2, id, name, district, developer, status, description,
+      note: "existing project, info only: no active developer sales, only 2nd-hand/resale may be available; never give a price" });
+  });
+  (d.names.tier3 || []).forEach(([id, name]) => { if (hit(name)) out.push({ tier: 2, id, name }); });
   return out.slice(0, 8);
 }
 
@@ -32,7 +35,7 @@ function fullRecord(d, id) {
 const TOOLS = [
   { name: "get_project", description: "Full details of one Tier 1 project by id: prices by unit type, payment plan, sizes, facilities, transport, title deed, VAT, sources.",
     input_schema: { type: "object", properties: { id: { type: "string" } }, required: ["id"] } },
-  { name: "lookup_name", description: "Find a project by name across all tiers. tier 1 = we offer it, 2 = reference only, 3 = not offered.",
+  { name: "lookup_name", description: "Find a project by name across all tiers. tier 1 = on sale now (we offer it), tier 2 = existing project: basic info only, no price, resale only.",
     input_schema: { type: "object", properties: { name: { type: "string" } }, required: ["name"] } },
 ];
 
