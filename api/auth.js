@@ -3,6 +3,7 @@
 import { verifyGoogle, sessionCookie, clearCookie, currentUser, authConfigured } from "../lib/auth.js";
 import { readRanges, appendRow, writeRanges, sheetsConfigured } from "../lib/sheet.js";
 import { json, body, ip, limited, originOk, clip } from "../lib/http.js";
+import { teamLabel } from "../lib/data.js";
 
 const pub = (u) => u && { email: u.email, name: u.name, picture: u.picture };
 
@@ -34,6 +35,15 @@ export default async function handler(req, res) {
         await appendRow("Users", [
           now, u.email, clip(u.name, 80), clip(b.language, 20), clip(b.goal, 40),
           clip(JSON.stringify(b.answers || {}), 1500), now, "1", "New", clip(b.page, 40), u.sub,
+        ]);
+      }
+      // Signing up in the chat to see more options makes the visitor a lead (Leads tab), with the homes already shown.
+      if (b.reason === "more_options") {
+        const shown = await teamLabel((Array.isArray(b.shown) ? b.shown : []).slice(0, 12).map((x) => clip(x, 20)));
+        await appendRow("Leads", [
+          now, clip(u.name, 80), "", clip(b.language, 20), "Signed up with Google in the chat to see more options",
+          shown.join("; ").slice(0, 2000), "", "", clip(JSON.stringify(b.answers || {}), 1500), "",
+          "Google sign-up (privacy notice shown, agreed to be contacted)", "New", u.email,
         ]);
       }
     } catch (e) { console.error("users sheet:", e.message); } // signing in still works if the sheet is busy

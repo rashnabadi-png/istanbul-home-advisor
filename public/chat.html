@@ -206,14 +206,14 @@ BUYING STEPS (typical)
 const EN = {
   "gate_msg": "Good news: I've picked your {n} best matches from the projects we've checked.",
   "gate_msg0": "I'm ready to search our projects for you.",
-  "gate_title": "Create your free account to see your matches",
+  "gate_title": "Sign up free to see more options",
   "gate_b1": "One tap with Google, no password",
   "gate_b2": "Your shortlist and answers are saved for next time",
   "gate_b3": "Real prices and availability from a real person",
-  "gate_privacy": "By continuing, you agree that we save your name, email and answers to create your account.",
+  "gate_privacy": "By continuing, you agree that we save your name, email and answers, and that our team may contact you about homes that match.",
   "privacy_link": "Privacy notice",
-  "gate_welcome": "Welcome, {name}! Your account is ready. Here are your matches.",
-  "gate_back": "Welcome back, {name}! Here are your matches.",
+  "gate_welcome": "Welcome, {name}! You're signed up. A few more questions so the next options fit you even better.",
+  "gate_back": "Welcome back, {name}! A few more questions so the next options fit you even better.",
   "gate_err": "Sign-in didn't work. Please try again, or ask to talk to an agent.",
   "gate_fail": "Google sign-in couldn't load here. Please check your connection or ad blocker, or talk to an agent.",
   "signed_in_as": "Signed in as {x}",
@@ -346,7 +346,7 @@ const EN = {
   "done": "Done",
   "skip": "Skip",
   "nopref": "No preference",
-  "progress": "Question {n} of 7 · about your purchase",
+  "progress": "Question {n} of {total}",
   "proj_name": "Which project are you thinking of? Type its name.",
   "ph_project": "Project name",
   "legal_topic": "Of course. Which topic?",
@@ -389,6 +389,10 @@ const EN = {
   "a_change": "Change my answers",
   "a_prices": "Send me price lists",
   "more_head": "Here are 3 more:",
+  "more_fit": "Thanks! Based on everything you've told me, here are 3 more homes that fit:",
+  "a_yes_more": "Yes, show me more",
+  "offer_more": "Would you like more options? I can show you more homes that fit.",
+  "gate_more": "Glad you'd like more! Create your free account with one tap, and I'll ask a few more questions to find even better matches.",
   "no_more": "That's all the close matches. An agent can look for more, including resale homes.",
   "compare_q": "Which one would you like to know more about?",
   "price_req": "price on request",
@@ -506,34 +510,37 @@ const S = {
   cit_explain:{say:"cit_explain", options:FAM, key:"family", next:"cit_combine"},
   cit_family:{say:"cit_family", options:FAM, key:"family", next:"cit_combine"},
   cit_combine:{say:"cit_combine", options:[["o_one","one"],["o_combine","combine"],["o_either_agent","either"]], key:"combine", next:"cit_timeline"},
-  cit_timeline:{say:"cit_timeline", options:[["o_asap","asap"],["o_6m","6m"],["o_12m","12m"],["o_later","later"]], key:"citTime", next:v=>{ if (v==="asap"||v==="6m") A.timing="ready"; return "nationality"; }},
+  cit_timeline:{say:"cit_timeline", options:[["o_asap","asap"],["o_6m","6m"],["o_12m","12m"],["o_later","later"]], key:"citTime", next:v=>{ if (v==="asap"||v==="6m") A.timing="ready"; return "budget"; }},
   rent_kind:{say:"rent_kind", options:[["o_short","short"],["o_long","long"],["o_advise","unsure"]], key:"rentKind", next:"rent_manage"},
   rent_manage:{say:"rent_manage", options:[["o_managed","yes"],["o_self","no"],["o_maybe_later","maybe"]], key:"manage", next:"rent_tenant"},
-  rent_tenant:{say:"rent_tenant", options:[["o_business","business"],["o_students","students"],["o_families","families"],["o_tourists","tourists"]], multi:true, key:"tenants", next:"nationality"},
+  rent_tenant:{say:"rent_tenant", options:[["o_business","business"],["o_students","students"],["o_families","families"],["o_tourists","tourists"]], multi:true, key:"tenants", next:"budget"},
   live_who:{say:"live_who", options:[["o_single","single"],["o_couple","couple"],["o_family","family"],["o_retire","retire"]], key:"household", next:v=> v==="family" ? "live_school" : "live_work"},
   live_school:{say:"live_school", options:[["o_school_yes","yes"],["o_nice","nice"],["o_no","no"]], key:"schools", next:"live_work"},
   live_work:{say:"live_work", options:[["o_levent","levent"],["o_atasehir","atasehir"],["o_remote","remote"],["o_notdecided","unsure"]], key:"work", next:"live_ready"},
-  live_ready:{say:"live_ready", options:[["o_ready_only","ready"],["o_can_wait","any"]], key:"timing", next:"nationality"},
+  live_ready:{say:"live_ready", options:[["o_ready_only","ready"],["o_can_wait","any"]], key:"timing", next:"budget"},
   hol_use:{say:"hol_use", options:[["o_weeks","weeks"],["o_months","months"],["o_half","half"]], key:"stay", next:"hol_rent"},
-  hol_rent:{say:"hol_rent", options:[["o_yes","yes"],["o_no","no"],["o_maybe","maybe"]], key:"rentAway", next:"nationality"},
+  hol_rent:{say:"hol_rent", options:[["o_yes","yes"],["o_no","no"],["o_maybe","maybe"]], key:"rentAway", next:"budget"},
   inv_horizon:{say:"inv_horizon", options:[["o_h_short","short"],["o_h_mid","mid"],["o_h_long","long"]], key:"horizon", next:"inv_risk"},
-  inv_risk:{say:"inv_risk", options:[["o_offplan","offplan"],["o_near","near"],["o_ready_deed","ready"]], key:"risk", next:v=>{ if (v==="ready") A.timing="ready"; return "nationality"; }},
-  exp_intro:{say:"exp_intro", options:[["o_value","value"],["o_view","view"],["o_metro","metro"],["o_green","green"]], multi:true, key:"priorities", next:"nationality"},
-  nationality:{say:"nationality", input:true, key:"country", ph:"ph_country", next:"budget"},
+  inv_risk:{say:"inv_risk", options:[["o_offplan","offplan"],["o_near","near"],["o_ready_deed","ready"]], key:"risk", next:v=>{ if (v==="ready") A.timing="ready"; return "budget"; }},
+  exp_intro:{say:"exp_intro", options:[["o_value","value"],["o_view","view"],["o_metro","metro"],["o_green","green"]], multi:true, key:"priorities", next:"budget"},
+  nationality:{say:"nationality", input:true, key:"country", ph:"ph_country", next:"payment"},
   budget:{say:()=> A.goal==="citizenship" ? "budget_cit" : "budget",
     options:()=>Object.keys(BUDGETS).filter(k=> A.goal!=="citizenship" || !["u250","250-400"].includes(k) || A.combine==="combine").map(k=>["b_"+k,k]).concat([["o_type","type"]]), key:"budget",
-    next:v=> v==="type" ? "budget_type" : "payment"},
-  budget_type:{say:"budget_type", input:true, key:"budgetText", ph:"ph_budget", next:"payment"},
-  payment:{say:"payment", options:[["o_cash","cash"],["o_plan","plan"],["o_unsure","unsure"]], key:"payment", next:"side"},
-  side:{say:"side", options:[["o_european","european"],["o_asian","asian"],["o_any","any"],["o_area","area"]], key:"side", next:v=> v==="area" ? "area" : "rooms"},
-  area:{say:"area", input:true, key:"area", ph:"ph_area", next:"rooms"},
+    next:v=> v==="type" ? "budget_type" : "side"},
+  budget_type:{say:"budget_type", input:true, key:"budgetText", ph:"ph_budget", next:"side"},
+  side:{say:"side", options:[["o_european","european"],["o_asian","asian"],["o_any","any"],["o_area","area"]], key:"side", next:v=> v==="area" ? "area" : "recommend"},
+  area:{say:"area", input:true, key:"area", ph:"ph_area", next:"recommend"},
+  // ----- after sign-up: a few more questions, then more options -----
+  payment:{say:"payment", options:[["o_cash","cash"],["o_plan","plan"],["o_unsure","unsure"]], key:"payment", next:"rooms"},
   rooms:{say:"rooms", options:[["o_r1","1"],["o_r2","2"],["o_r3","3"],["o_r4","4"],["o_villa","villa"],["o_flex","any"]], key:"rooms", next:"timing", skip:()=> A.goal==="citizenship" && A.combine==="combine"},
   timing:{say:"timing", options:[["o_now","ready"],["o_year","year"],["o_offok","any"]], key:"timing", next:"priorities", skip:()=> !!A.timing},
-  priorities:{say:"priorities", options:[["o_p_view","view"],["o_p_metro","metro"],["o_p_green","green"],["o_p_fac","facilities"],["o_p_airport","airport"],["o_p_value","value"]], multi:true, key:"priorities", next:"recommend", skip:()=> !!A.priorities},
+  priorities:{say:"priorities", options:[["o_p_view","view"],["o_p_metro","metro"],["o_p_green","green"],["o_p_fac","facilities"],["o_p_airport","airport"],["o_p_value","value"]], multi:true, key:"priorities", next:"more_fit", skip:()=> !!A.priorities},
   proj_name:{say:"proj_name", input:true, key:"projectQuery", ph:"ph_project", next:"proj_answer"},
   legal_topic:{say:"legal_topic", options:[["o_l_cit","cit"],["o_l_deed","deed"],["o_l_tax","tax"],["o_l_res","res"],["o_l_steps","steps"],["o_l_pay","pay"]], key:"legal", next:"legal_answer"},
 };
-const PROGRESS = ["nationality","budget","payment","side","rooms","timing","priorities"];
+// Two short rounds: before the first 3 homes, and after sign-up before more homes.
+const PROGRESS = ["budget","side"], PROGRESS2 = ["nationality","payment","rooms","timing","priorities"];
+const REFINE = PROGRESS2;
 
 /* ===== Recommendation engine ===== */
 function budgetRange(){
@@ -607,10 +614,13 @@ function setPh(k){ $("#input").placeholder = t(k || "placeholder"); }
 
 /* ===== Flow engine ===== */
 function go(id){
+  if (id==="recommend") return recommend();
+  if (id==="more_fit") return showMore(true);
   step = id; const st = S[id]; if (!st) return;
   if (st.skip && st.skip()) return go(typeof st.next==="function" ? st.next(A[st.key]) : st.next);
   addMsg("bot", t(val(st.say), {date:KB_CHECKED}));
-  const n = PROGRESS.indexOf(id); if (n >= 0){ const p = document.createElement("div"); p.className="progress"; p.textContent = t("progress",{n:n+1}); $("#log").append(p); }
+  const list = PROGRESS.includes(id) ? PROGRESS : PROGRESS2.includes(id) ? PROGRESS2 : null;
+  if (list){ const p = document.createElement("div"); p.className="progress"; p.textContent = t("progress",{n:list.indexOf(id)+1, total:list.length}); $("#log").append(p); }
   if (st.input){ setReplies([["skip","__skip","alt"]]); setPh(st.ph || "placeholderAnswer"); $("#input").focus(); }
   else setReplies(val(st.options), st.multi);
 }
@@ -622,17 +632,35 @@ function answer(value, label){
   setPh();
   const nxt = typeof st.next==="function" ? st.next(value) : st.next;
   if (nxt==="recommend") return recommend();
+  if (nxt==="more_fit") return showMore(true);
   if (nxt==="proj_answer") return projectAnswer(value);
   if (nxt==="legal_answer") return legalAnswer(value);
   setTimeout(()=>go(nxt), 250);
 }
 function recommend(){
-  if (CONFIG.googleClientId && !USER) return gate();
   $("#gate")?.remove();
   step = "results"; const r = rank(); const top = r.slice(0,3);
   if (!top.length){ addMsg("bot", t("none")); setReplies([["a_widen","widen"],["a_anyside","anyside"],["a_offplan","offplan"],["a_agent","lead"]]); return; }
   addMsg("bot", summaryLine() + "\n\n" + t("top",{n:top.length}));
-  showCards(top); window._ranked = r; window._shown = 3;
+  showCards(top); window._ranked = r; SHOWN = top.map(x=>x.p);
+  setTimeout(() => { addMsg("bot", t("offer_more")); setReplies([["a_yes_more","more"],["a_compare","compare"],["a_prices","lead"]]); }, 500);
+}
+let SHOWN = []; // projects already shown in this chat, in order
+const needsSignup = () => CONFIG.googleClientId && !USER;
+const refineLeft = () => REFINE.find(id => !(S[id].skip && S[id].skip()) && A[S[id].key] === undefined);
+// "Show more": sign up first (once), then a few more questions (once), then 3 more homes each time.
+function wantMore(){
+  if (needsSignup()) return gate();
+  const q = refineLeft(); if (q) return go(q);
+  showMore(false);
+}
+function showMore(afterQuestions){
+  step = "results";
+  const seen = new Set(SHOWN.map(p=>p.id));
+  const r = rank(); window._ranked = r;
+  const next = r.filter(x => !seen.has(x.p.id)).slice(0,3);
+  if (!next.length){ addMsg("bot",t("no_more")); setReplies([["a_agent","lead"],["a_change","change"]]); return; }
+  addMsg("bot", t(afterQuestions ? "more_fit" : "more_head")); showCards(next); SHOWN.push(...next.map(x=>x.p));
   setReplies([["a_more","more"],["a_compare","compare"],["a_change","change"],["a_prices","lead"]]);
 }
 function summaryLine(){
@@ -641,12 +669,12 @@ function summaryLine(){
   const side = A.area ? A.area : t("s_"+({european:"european",asian:"asian"}[A.side]||"any"));
   return t("summary",{goal, budget:bud, side, ready: A.timing==="ready" ? t("summary_ready") : ""});
 }
-function projectAnswer(q){
-  step = "after"; const hits = lookupName(q);
+async function projectAnswer(q){
+  step = "after"; const hits = await findProject(q);
   if (!hits.length){ addMsg("bot", t("proj_notfound",{q})); setReplies([["a_flow_q","flow"],["a_agent","lead"]]); return; }
   const h = hits[0];
   if (h.tier===1){ const p = P.find(x=>x.id===h.id);
-    if (p){ addMsg("bot", t("proj_yes",{name:p.name}) + (L==="en" && p.desc ? "\n\n"+p.desc : "")); showCards([{p, s:0, why:[]}]); setReplies([["a_askproj","askproj"],["a_similar","flow"],["card_prices","lead"]]); return; }
+    if (p){ addMsg("bot", t("proj_yes",{name:p.name}) + (L==="en" && p.desc ? "\n\n"+p.desc : "")); showCards([{p, s:0, why:[]}]); if (!SHOWN.includes(p)) SHOWN.push(p); setReplies([["a_askproj","askproj"],["a_similar","flow"],["card_prices","lead"]]); return; }
     addMsg("bot", t("proj_pending",{name:h.name})); }
   else addMsg("bot", t("proj_t2", {name:h.name}));
   setReplies([["a_alts","flow"],["a_agent","lead"]]);
@@ -668,8 +696,8 @@ function loadGsi(){
   });
 }
 function gate(){
-  step = "gate"; const r = rank();
-  addMsg("bot", r.length ? t("gate_msg",{n:Math.min(3, r.length)}) : t("gate_msg0"));
+  step = "gate"; const seen = new Set(SHOWN.map(p=>p.id)); const r = rank().filter(x => !seen.has(x.p.id));
+  addMsg("bot", t("gate_more"));
   $("#gate")?.remove();
   const w = document.createElement("div"); w.className = "gatewrap"; w.id = "gate";
   w.innerHTML = `${r.length ? `<div class="recs locked" aria-hidden="true" inert>${r.slice(0,2).map(card).join("")}</div>` : ""}
@@ -691,13 +719,14 @@ function gate(){
 async function onGoogle(resp){
   try{
     const r = await fetch("/api/auth", {method:"POST", headers:{"content-type":"application/json"},
-      body:JSON.stringify({credential:resp.credential, language:langName(), goal:A.goal||"", answers:A, page:QS.get("embed")==="1" ? "website" : "chat"})});
+      body:JSON.stringify({credential:resp.credential, language:langName(), goal:A.goal||"", answers:A, page:QS.get("embed")==="1" ? "website" : "chat",
+        reason:"more_options", shown:SHOWN.map(p=>p.id)})});
     const j = await r.json().catch(()=>({}));
     if (!r.ok || !j.user) throw 0;
     USER = j.user; window.parent?.postMessage({type:"iha-user", user:USER}, location.origin);
     $("#gate")?.remove(); setUserChip();
     addMsg("bot", t(j.isNew ? "gate_welcome" : "gate_back", {name:(USER.name||"").split(" ")[0]}));
-    setTimeout(recommend, 300);
+    setTimeout(wantMore, 400);
   }catch{ addMsg("note", t("gate_err")); }
 }
 function setUserChip(){
@@ -723,7 +752,7 @@ function askConsent(){ step = "consent"; setPh(); addMsg("bot", t("consent")); s
 async function finishLead(agree){
   step = "after"; setPh();
   if (!agree){ addMsg("bot", CONFIG.whatsapp ? t("declined_wa",{wa:CONFIG.whatsapp}) : t("declined")); setReplies([["a_keep","flow"]]); return; }
-  const rec = {...lead, email:USER ? USER.email : "", language:langName(), answers:{...A}, shortlist:(window._ranked||[]).slice(0, window._shown||3).map(r=>r.p.id+" "+r.p.name), consent:"KVKK contact consent v1 ("+L+")", at:new Date().toISOString(),
+  const rec = {...lead, email:USER ? USER.email : "", language:langName(), answers:{...A}, shortlist:SHOWN.slice(0,12).map(p=>p.id+" "+p.name), consent:"KVKK contact consent v1 ("+L+")", at:new Date().toISOString(),
     questions: turns.filter(x=>x.role==="user").slice(-3).map(x=>x.content.slice(0,300))};
   try{
     const r = await fetch("/api/lead", {method:"POST", headers:{"content-type":"application/json"},
@@ -734,19 +763,12 @@ async function finishLead(agree){
   setReplies([["a_ask_another","ask"],["a_new_search","restart"]]);
 }
 
-/* ===== Name lookup ===== */
+/* ===== Name lookup: done on the server, which knows real names but answers with nicknames ===== */
 const norm = s => String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim();
-function lookupName(q){
-  const n = norm(q); if (n.length < 3) return [];
-  const hit = name => { const m = norm(name); return m && (m.includes(n) || (m.length > 4 && n.includes(m))); };
-  const out = [];
-  P.forEach(p => { if (hit(p.name)||hit(p.listName)) out.push({tier:1,id:p.id,name:p.name}); });
-  NAMES.tier1x.forEach(([id,name]) => { if (hit(name)) out.push({tier:1,id,name}); });
-  NAMES.tier2.forEach(([id,name]) => { if (hit(name)) out.push({tier:2,id,name}); });
-  (NAMES.tier3||[]).forEach(([id,name]) => { if (hit(name)) out.push({tier:2,id,name}); });
-  return out.slice(0,8);
+async function findProject(q){
+  try{ const j = await fetch("/api/find?q=" + encodeURIComponent(String(q).slice(0,120)), {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }); return j.hits || []; }
+  catch{ const n = norm(q); return n.length < 3 ? [] : P.filter(p => norm(p.name).includes(n)).map(p => ({tier:1, id:p.id, name:p.name})); }
 }
-
 /* ===== Typed questions go to Claude (via our server; the API key never reaches the browser) ===== */
 async function askClaude(text){
   if (CONFIG.ai !== true){ const m = text.match(/\((IST-[AEX]-\d+)\)\.$/); const p = m && P.find(x=>x.id===m[1]); return p ? moreLocal(p) : localAnswer(text); }
@@ -755,7 +777,7 @@ async function askClaude(text){
   $("#send").disabled = true; $("#stop").hidden = false; ctl = new AbortController();
   try{
     const cur = step && S[step] ? EN[val(S[step].say)] : "";
-    const shown = (window._ranked||[]).slice(0, window._shown||0).map(r=>r.p.id+" "+r.p.name);
+    const shown = SHOWN.map(p=>p.id+" "+p.name);
     const r = await fetch("/api/chat", {method:"POST", headers:{"content-type":"application/json"}, signal:ctl.signal,
       body:JSON.stringify({lang:langName(), messages:turns.slice(-10), answers:A, shown, current:cur||""})});
     const j = await r.json().catch(()=>({}));
@@ -784,8 +806,8 @@ function onReply(btn){
 }
 function afterAction(v){
   const r = window._ranked||[];
-  if (v==="more"){ const next = r.slice(window._shown, window._shown+3); if (!next.length){ addMsg("bot",t("no_more")); setReplies([["a_agent","lead"],["a_change","change"]]); return; } addMsg("bot",t("more_head")); showCards(next); window._shown += next.length; setReplies([["a_more","more"],["a_compare","compare"],["a_prices","lead"]]); return; }
-  if (v==="compare"){ const list = r.slice(0, window._shown).map(x=>x.p);
+  if (v==="more") return wantMore();
+  if (v==="compare"){ const list = SHOWN.slice(-6);
     addMsg("bot", list.map(p=>`• ${p.name}: ${t("card_from")} ${money(p.fromUSD)||t("price_req")} · ${p.district} · ${p.status||""}${p.delivery?" ("+p.delivery+")":""} · ${p.unitTypes||""}`).join("\n") + "\n\n" + t("compare_q"));
     const r2 = $("#replies"); r2.innerHTML = "";
     list.slice(0,4).forEach(p=>{ const b = document.createElement("button"); b.type="button"; b.className="reply"; b.textContent=p.name.slice(0,28); b.dataset.v="p:"+p.id; r2.append(b); });
@@ -821,21 +843,14 @@ const TOPICS = [
   ["pay", /payment|pay\b|transfer|ödeme|havale|دفع|تحويل|پرداخت|оплат|перевод/i],
   ["steps", /step|process|how (do|to|can) (i )?buy|adım|süreç|nasıl|خطوات|مراحل|چطور|چگونه|шаг|процесс|как купить/i],
 ];
-const GENERIC = new Set("istanbul residence residences residential park city tower towers evleri evler konutlari konaklari villa villas villalari project projects apartment apartments home homes house houses sea view new with near what price prices about tell more the and for".split(" "));
-function findProject(text){
-  const words = norm(text).split(" ").filter(Boolean);
-  for (let n = Math.min(4, words.length); n >= 1; n--)
-    for (let i = 0; i + n <= words.length; i++){
-      const ws = words.slice(i, i+n), q = ws.join(" ");
-      if (q.length < 4 || ws.every(w => GENERIC.has(w) || w.length < 3)) continue;
-      if (n === 1 && q.length < 5) continue;
-      if (lookupName(q).length) return q;
-    }
-  return null;
+// A typed message may contain a project name: the server scans it and answers with the nickname.
+async function findInText(text){
+  try{ const j = await fetch("/api/find?text=1&q=" + encodeURIComponent(String(text).slice(0,300)), {cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }); return j.hits || []; }
+  catch{ return []; }
 }
-function localAnswer(text){
-  const q = findProject(text);
-  if (q) return projectAnswer(q);
+async function localAnswer(text){
+  const hits = await findInText(text);
+  if (hits.length) return projectAnswer(hits[0].q || text);
   const topic = TOPICS.find(([, re]) => re.test(text));
   if (topic) return legalAnswer(topic[0]);
   addMsg("bot", t("ai_off"));
@@ -846,7 +861,7 @@ function moreLocal(p){
   addMsg("bot", parts.join("\n\n") || t("proj_pending",{name:p.name}));
 }
 function restart(){
-  for (const k of Object.keys(A)) delete A[k]; turns.length = 0; window._ranked = null; window._shown = 0; leadI = -1; lead = {};
+  for (const k of Object.keys(A)) delete A[k]; turns.length = 0; window._ranked = null; SHOWN = []; leadI = -1; lead = {};
   $("#log").innerHTML = `<div class="welcome" aria-hidden="true"><i></i><b>${esc(CONFIG.brand || "Foresight Advisor")}</b><span>English · Türkçe · العربية · فارسی · Русский</span></div>`; setPh(); go("start");
 }
 function applyLang(code, announce){
