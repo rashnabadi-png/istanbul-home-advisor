@@ -177,6 +177,64 @@ p{margin:0}
 .panel .bar button{margin-inline-start:auto;border:0;background:rgba(255,255,255,.16);color:inherit;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
 .panel iframe{border:0;width:100%;height:100%}
 @media (max-width:560px){.panel{inset:0;width:100%;height:100dvh;border-radius:0;border:0}}
+
+/* ===== Dec 2026: minimal green (one green + one light tint), why-this-area panel, bottom sheet on phones ===== */
+:root{--green:#2D3F1D; --tint:#E4EADB}
+.gpin i{background:var(--green);border:2px solid #fff;box-shadow:0 0 0 4px rgba(201,216,182,.55),0 2px 8px rgba(0,0,0,.45)}
+.gpin.approx i{box-shadow:0 0 0 4px rgba(201,216,182,.35),0 2px 8px rgba(0,0,0,.45)}
+.gpin.later i{background:var(--green);opacity:.8}
+@keyframes gpulse{0%{box-shadow:0 0 0 0 rgba(201,216,182,.9),0 2px 8px rgba(0,0,0,.45)}100%{box-shadow:0 0 0 16px rgba(201,216,182,0),0 2px 8px rgba(0,0,0,.45)}}
+.pins-far .gpin i{box-shadow:0 0 0 2px rgba(201,216,182,.5)}
+.gdot{background:var(--green);box-shadow:0 0 0 3px var(--tint)}
+.stat .g{color:var(--ink)}
+.pc:hover{border-color:var(--green)}
+.pcard{border-top:1px solid var(--line)}
+.pcard .kicker{color:var(--green)}
+.hint{background:transparent;padding:0;color:var(--muted);font-size:.88rem}
+.lead h1{font-size:1.6rem}
+.lead p{font-size:.92rem}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head h2{font-size:1.8rem}
+.why{display:grid;gap:8px}
+.why h3,.plist h3{font:600 1rem var(--f-body)}
+.why ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.why li{display:flex;gap:10px;align-items:center}
+.why li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D3F1D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+.best{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem;color:var(--muted)}
+.best > span:first-child{margin-inline-end:2px}
+.tag.goal{background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:500}
+.pc{padding:10px;align-items:center}
+.pph{flex:none;width:52px;height:52px;border-radius:10px;background:var(--sunk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A3AB98' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20V10l8-6 8 6v10'/%3E%3Cpath d='M10 20v-5h4v5'/%3E%3C/svg%3E") center/24px no-repeat}
+.pwhy{font-size:.82rem;color:var(--green);font-weight:600}
+.btn.wide{width:100%;min-height:48px}
+.empty.small{font-size:.84rem}
+.facts1{color:var(--muted);font-size:.88rem}
+details.more summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:6px 0;color:var(--muted)}
+details.more .chips{margin-top:8px}
+.chips button{min-height:36px}
+.chips button:hover,.chips button:focus-visible{border-color:var(--green);background:var(--tint)}
+.chips small.n{background:var(--tint);color:var(--green);border-radius:999px;padding:0 6px;font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--tint);color:var(--ink);border-color:var(--green)}
+.panel .bar{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.panel .bar button{background:var(--sunk)}
+.sheetbtn{display:none}
+.side.open .lead{display:none}
+@media (max-width:900px){
+  .ex{display:block;height:calc(100dvh - 61px);position:relative}
+  .mapwrap{height:100%}
+  .side{position:fixed;z-index:30;left:0;right:0;bottom:0;max-height:34dvh;border-radius:20px 20px 0 0;border:1px solid var(--line);border-bottom:0;box-shadow:0 -14px 40px -20px rgba(0,0,0,.55);padding-top:6px;transition:max-height .28s ease;overscroll-behavior:contain}
+  .side.open{max-height:60dvh}
+  .sheetbtn{display:flex;flex-direction:column;align-items:center;gap:2px;position:sticky;top:-6px;z-index:2;margin:-6px -20px 0;padding:8px 0 6px;border:0;background:var(--bg);color:var(--muted);font-size:.74rem;font-weight:600;cursor:pointer;min-height:44px;justify-content:center}
+  .sheetbtn .grip{width:42px;height:5px;border-radius:99px;background:var(--line)}
+  .side.open .lead,.side.open .search,.side.open .filters{display:none}
+  .lead p{display:none}
+  .fab{bottom:auto;top:70px;inset-inline:auto 52px;width:auto;max-width:none;padding:3px}
+  .fab .t,.fab .go{display:none}
+  .legend{max-width:calc(100% - 120px);font-size:.74rem;padding:4px 6px 4px 10px}
+  .legend .lg{font-size:.74rem}
+  .fab.sheet-hide{display:none}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
 </style>
 </head>
 <body>
@@ -195,7 +253,8 @@ p{margin:0}
     <div class="hovertip" id="hoverTip" hidden></div>
   </div>
   <aside class="side" id="side">
-    <div class="lead"><span class="kicker" data-t="ex_kicker">Explore</span><h1 data-t="ex_title">Istanbul neighbourhoods</h1><p data-t="ex_lead">All 39 districts and 968 neighbourhoods (mahalle) of Istanbul. Tap the map or search to explore.</p></div>
+    <button class="sheetbtn" id="sheetBtn" type="button" aria-expanded="false" aria-controls="detail"><span class="grip" aria-hidden="true"></span><span data-t="sheet_lbl">Guide</span></button>
+    <div class="lead"><span class="kicker" data-t="ex_kicker">Explore</span><h1 data-t="ex_title">Istanbul neighbourhoods</h1><p data-t="ex_lead">Tap an area to see why people choose it and which homes are for sale.</p></div>
     <div class="search" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
       <input id="q" type="search" autocomplete="off" aria-label="Search" aria-controls="results">
@@ -219,6 +278,7 @@ p{margin:0}
   </div>
 </div>
 
+<script src="areas.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
 <script>
 const T = {"en":{"nav_home":"Home","nav_explore":"Neighbourhoods","ex_kicker":"Explore","ex_title":"Istanbul neighbourhoods","ex_lead":"All 39 districts and 968 neighbourhoods (mahalle) of Istanbul. Tap the map or search to start exploring.","search_ph":"Search a neighbourhood or district…","f_all":"All","f_eu":"European side","f_as":"Asian side","f_proj":"With projects to buy","side_eu":"European side","side_as":"Asian side","st_districts":"districts","st_hoods":"neighbourhoods","st_projects":"approved projects","district":"District","hood":"Neighbourhood","area":"Area","km2":"{n} km²","pitches":"about {n} football pitches","taksim":"To Taksim","taksim_v":"{n} km","straight":"straight line","nbs":"Neighbours","n_hoods":"neighbourhoods","about":"About {x}","proj_here":"Projects available in {x}","proj_district":"Projects available in {x} district","proj_none":"Nothing available here yet. The advisor can suggest the closest options.","ask_area":"Find homes in {x}","ask_proj":"Ask about this project","hoods_in":"Neighbourhoods in {x}","all_districts":"All districts","from":"From","price_req":"Price on request","note_en":"","fab_bar":"Ask me anything about buying in Istanbul…","online":"Online now","no_results":"No matches","credits":"Boundaries © OpenStreetMap contributors (ODbL). Imagery © Esri, Maxar, Earthstar Geographics. Distances are straight-line estimates."},
@@ -229,11 +289,11 @@ const T = {"en":{"nav_home":"Home","nav_explore":"Neighbourhoods","ex_kicker":"E
 const LANGS = ["en","tr","ar","fa","ru"];
 let L = "en";
 const $ = s => document.querySelector(s);
-const T3 = {"en":{"lg_avail":"Available through us","lg_other":"Other projects","grey_title":"We don't offer this one right now.","grey_ask":"Ask for similar options","and_more":"+ {n} more. Ask the advisor for the full list.","st_selling":"Selling now","st_sold":"Sold out","st_resale":"Resale only","st_pre":"Pre-launch","p_types":"Unit types","p_delivery":"Delivery","approx_hood":"The pin shows the neighbourhood, not the exact building.","approx_district":"The pin shows the district, not the exact building.","back_to":"Back to {x}","avail_short":"Available","avail_here":"Available here","other_n":"{n} other projects we know of here (grey on the map).","pins_hint":"Green pins are projects you can buy through us. Tap one to take a look."},
-"tr":{"lg_avail":"Bizden alabilirsiniz","lg_other":"Diğer projeler","grey_title":"Bu proje şu an bizde satışta değil.","grey_ask":"Benzer seçenekleri sorun","and_more":"+ {n} proje daha. Tam liste için danışmana sorun.","st_selling":"Satışta","st_sold":"Satışı bitti","st_resale":"Sadece ikinci el","st_pre":"Ön satışta","p_types":"Daire tipleri","p_delivery":"Teslim tarihi","approx_hood":"İşaret binanın tam yerini değil, mahalleyi gösteriyor.","approx_district":"İşaret binanın tam yerini değil, ilçeyi gösteriyor.","back_to":"{x} sayfasına dönün","avail_short":"Satışta","avail_here":"Burada satışta","other_n":"Burada bildiğimiz {n} proje daha var (haritada gri).","pins_hint":"Yeşil işaretler bizden alabileceğiniz projeler. Bakmak için birine dokunun."},
-"ar":{"lg_avail":"متاح للشراء عن طريقنا","lg_other":"مشاريع أخرى","grey_title":"هذا المشروع غير متاح عن طريقنا حاليًا.","grey_ask":"اسأل عن خيارات مشابهة","and_more":"و{n} مشاريع أخرى. اطلب القائمة الكاملة من المستشار.","st_selling":"متاح للبيع","st_sold":"مباع بالكامل","st_resale":"إعادة بيع فقط","st_pre":"قبل الإطلاق","p_types":"أنواع الشقق","p_delivery":"موعد التسليم","approx_hood":"الدبوس يشير إلى الحي، وليس إلى موقع المبنى بالضبط.","approx_district":"الدبوس يشير إلى المنطقة، وليس إلى موقع المبنى بالضبط.","back_to":"العودة إلى {x}","avail_short":"متاح","avail_here":"متاح هنا","other_n":"هناك {n} مشاريع أخرى نعرفها هنا (باللون الرمادي على الخريطة).","pins_hint":"الدبابيس الخضراء مشاريع يمكنك شراؤها عن طريقنا. اضغط على أحدها لتلقي نظرة."},
-"fa":{"lg_avail":"قابل خرید از طریق ما","lg_other":"پروژه‌های دیگر","grey_title":"این پروژه فعلاً از طریق ما عرضه نمی‌شود.","grey_ask":"گزینه‌های مشابه را بپرسید","and_more":"و {n} پروژهٔ دیگر. فهرست کامل را از مشاور بخواهید.","st_selling":"در حال فروش","st_sold":"فروش تمام شد","st_resale":"فقط دست‌دوم","st_pre":"پیش از شروع فروش","p_types":"نوع واحدها","p_delivery":"زمان تحویل","approx_hood":"این نشانگر محله را نشان می‌دهد، نه جای دقیق ساختمان را.","approx_district":"این نشانگر منطقه را نشان می‌دهد، نه جای دقیق ساختمان را.","back_to":"بازگشت به {x}","avail_short":"قابل خرید","avail_here":"قابل خرید در اینجا","other_n":"{n} پروژهٔ دیگر هم اینجا می‌شناسیم (روی نقشه خاکستری).","pins_hint":"نشانگرهای سبز پروژه‌هایی هستند که از طریق ما می‌توانید بخرید. روی یکی بزنید تا ببینید."},
-"ru":{"lg_avail":"Можно купить через нас","lg_other":"Другие проекты","grey_title":"Сейчас мы этот проект не предлагаем.","grey_ask":"Спросить о похожих вариантах","and_more":"И ещё {n}. Полный список — у консультанта.","st_selling":"В продаже","st_sold":"Всё продано","st_resale":"Только вторичка","st_pre":"Скоро в продаже","p_types":"Планировки","p_delivery":"Сдача","approx_hood":"Метка показывает махалле, а не точное место дома.","approx_district":"Метка показывает район, а не точное место дома.","back_to":"Назад: {x}","avail_short":"В продаже","avail_here":"В продаже здесь","other_n":"Здесь есть ещё {n} известных нам проектов (серые на карте).","pins_hint":"Зелёные метки — проекты, которые можно купить через нас. Нажмите, чтобы посмотреть."}};
+const T3 = {"en":{"why_area":"Why {x}?","ask_area2":"Ask the advisor about this area","ex_lead":"Tap an area to see why people choose it and which homes are for sale.","pins_hint":"Green pins: homes you can buy through us.","sheet_lbl":"Guide","lg_avail":"Available through us","lg_other":"Other projects","grey_title":"We don't offer this one right now.","grey_ask":"Ask for similar options","and_more":"+ {n} more. Ask the advisor for the full list.","st_selling":"Selling now","st_sold":"Sold out","st_resale":"Resale only","st_pre":"Pre-launch","p_types":"Unit types","p_delivery":"Delivery","approx_hood":"The pin shows the neighbourhood, not the exact building.","approx_district":"The pin shows the district, not the exact building.","back_to":"Back to {x}","avail_short":"Available","avail_here":"Available here","other_n":"{n} other projects we know of here (grey on the map).",},
+"tr":{"why_area":"Neden {x}?","ask_area2":"Bu bölgeyi danışmana sorun","ex_lead":"Bir bölgeye dokunun: neden tercih edildiğini ve satıştaki evleri görün.","pins_hint":"Yeşil işaretler: bizden alabileceğiniz evler.","sheet_lbl":"Rehber","lg_avail":"Bizden alabilirsiniz","lg_other":"Diğer projeler","grey_title":"Bu proje şu an bizde satışta değil.","grey_ask":"Benzer seçenekleri sorun","and_more":"+ {n} proje daha. Tam liste için danışmana sorun.","st_selling":"Satışta","st_sold":"Satışı bitti","st_resale":"Sadece ikinci el","st_pre":"Ön satışta","p_types":"Daire tipleri","p_delivery":"Teslim tarihi","approx_hood":"İşaret binanın tam yerini değil, mahalleyi gösteriyor.","approx_district":"İşaret binanın tam yerini değil, ilçeyi gösteriyor.","back_to":"{x} sayfasına dönün","avail_short":"Satışta","avail_here":"Burada satışta","other_n":"Burada bildiğimiz {n} proje daha var (haritada gri).",},
+"ar":{"why_area":"لماذا {x}؟","ask_area2":"اسأل المستشار عن هذه المنطقة","ex_lead":"اضغط على أي منطقة لترى لماذا يختارها الناس والمنازل المتاحة فيها.","pins_hint":"الدبابيس الخضراء: منازل يمكنك شراؤها عن طريقنا.","sheet_lbl":"الدليل","lg_avail":"متاح للشراء عن طريقنا","lg_other":"مشاريع أخرى","grey_title":"هذا المشروع غير متاح عن طريقنا حاليًا.","grey_ask":"اسأل عن خيارات مشابهة","and_more":"و{n} مشاريع أخرى. اطلب القائمة الكاملة من المستشار.","st_selling":"متاح للبيع","st_sold":"مباع بالكامل","st_resale":"إعادة بيع فقط","st_pre":"قبل الإطلاق","p_types":"أنواع الشقق","p_delivery":"موعد التسليم","approx_hood":"الدبوس يشير إلى الحي، وليس إلى موقع المبنى بالضبط.","approx_district":"الدبوس يشير إلى المنطقة، وليس إلى موقع المبنى بالضبط.","back_to":"العودة إلى {x}","avail_short":"متاح","avail_here":"متاح هنا","other_n":"هناك {n} مشاريع أخرى نعرفها هنا (باللون الرمادي على الخريطة).",},
+"fa":{"why_area":"چرا {x}؟","ask_area2":"دربارهٔ این منطقه از مشاور بپرسید","ex_lead":"روی یک منطقه بزنید تا ببینید چرا انتخابش می‌کنند و چه خانه‌هایی برای فروش دارد.","pins_hint":"نشانگرهای سبز: خانه‌هایی که از طریق ما می‌توانید بخرید.","sheet_lbl":"راهنما","lg_avail":"قابل خرید از طریق ما","lg_other":"پروژه‌های دیگر","grey_title":"این پروژه فعلاً از طریق ما عرضه نمی‌شود.","grey_ask":"گزینه‌های مشابه را بپرسید","and_more":"و {n} پروژهٔ دیگر. فهرست کامل را از مشاور بخواهید.","st_selling":"در حال فروش","st_sold":"فروش تمام شد","st_resale":"فقط دست‌دوم","st_pre":"پیش از شروع فروش","p_types":"نوع واحدها","p_delivery":"زمان تحویل","approx_hood":"این نشانگر محله را نشان می‌دهد، نه جای دقیق ساختمان را.","approx_district":"این نشانگر منطقه را نشان می‌دهد، نه جای دقیق ساختمان را.","back_to":"بازگشت به {x}","avail_short":"قابل خرید","avail_here":"قابل خرید در اینجا","other_n":"{n} پروژهٔ دیگر هم اینجا می‌شناسیم (روی نقشه خاکستری).",},
+"ru":{"why_area":"Почему {x}?","ask_area2":"Спросить консультанта об этом районе","ex_lead":"Нажмите на район: узнайте, почему его выбирают и что там продаётся.","pins_hint":"Зелёные метки — жильё, которое можно купить через нас.","sheet_lbl":"Гид","lg_avail":"Можно купить через нас","lg_other":"Другие проекты","grey_title":"Сейчас мы этот проект не предлагаем.","grey_ask":"Спросить о похожих вариантах","and_more":"И ещё {n}. Полный список — у консультанта.","st_selling":"В продаже","st_sold":"Всё продано","st_resale":"Только вторичка","st_pre":"Скоро в продаже","p_types":"Планировки","p_delivery":"Сдача","approx_hood":"Метка показывает махалле, а не точное место дома.","approx_district":"Метка показывает район, а не точное место дома.","back_to":"Назад: {x}","avail_short":"В продаже","avail_here":"В продаже здесь","other_n":"Здесь есть ещё {n} известных нам проектов (серые на карте).",}};
 Object.keys(T3).forEach(l => T[l] && Object.assign(T[l], T3[l]));
 const t = (k, v={}) => ((T[L] && T[L][k] != null ? T[L][k] : T.en[k]) ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -329,6 +389,7 @@ function highlightPins(ids){ S.pins.forEach(x => x.el && x.el.classList.toggle("
 
 /* ===== Map ===== */
 // Without a key this uses Esri's public tile server (fine for testing). With ESRI_API_KEY set in Vercel it uses the key-based endpoint, as Esri requires for a public site.
+const GREEN = "#2D3F1D", TINT = "#C9D8B6"; // Foresight green + its light tint, the only greens on the map
 const TILES = {url:"https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", attribution:"Imagery © Esri, Maxar, Earthstar Geographics · Boundaries © OpenStreetMap contributors"};
 function initMap(){
   const map = S.map = new maplibregl.Map({container:"map", attributionControl:false, maxPitch:0, dragRotate:false, pitchWithRotate:false, renderWorldCopies:false,
@@ -354,11 +415,11 @@ function initMap(){
     map.addSource("m", {type:"geojson", data:S.geo, promoteId:"id"});
     map.addSource("d", {type:"geojson", data:S.dgeo});
     const sideColor = ["match", ["get","side"], "asian", "#1FA8A3", "#E8793D"];
-    map.addLayer({id:"m-fill", type:"fill", source:"m", paint:{"fill-color":sideColor,
-      "fill-opacity":["case", ["boolean",["feature-state","sel"],false], .55, ["boolean",["feature-state","hover"],false], .42, ["boolean",["feature-state","dim"],false], .03, ["boolean",["feature-state","indist"],false], .3, .16]}});
+    map.addLayer({id:"m-fill", type:"fill", source:"m", paint:{"fill-color":["case", ["any",["boolean",["feature-state","sel"],false],["boolean",["feature-state","hover"],false],["boolean",["feature-state","indist"],false]], GREEN, sideColor],
+      "fill-opacity":["case", ["boolean",["feature-state","sel"],false], .7, ["boolean",["feature-state","hover"],false], .5, ["boolean",["feature-state","dim"],false], .03, ["boolean",["feature-state","indist"],false], .45, .12]}});
     map.addLayer({id:"m-line", type:"line", source:"m", paint:{"line-color":"#ffffff", "line-opacity":["interpolate",["linear"],["zoom"], 9,.15, 12,.45, 14,.7], "line-width":["interpolate",["linear"],["zoom"], 9,.3, 13,1, 15,1.6]}});
     map.addLayer({id:"d-line", type:"line", source:"d", paint:{"line-color":"#ffffff", "line-opacity":.85, "line-width":["interpolate",["linear"],["zoom"], 9,1, 13,2.2]}});
-    map.addLayer({id:"m-sel", type:"line", source:"m", filter:["==",["get","id"],-1], paint:{"line-color":"#F2B76B", "line-width":3}});
+    map.addLayer({id:"m-sel", type:"line", source:"m", filter:["==",["get","id"],-1], paint:{"line-color":TINT, "line-width":3}});
     // District names as labels (no font server needed); hidden once you are zoomed into neighbourhoods
     const MAJOR = new Set(["Sarıyer","Beykoz","Başakşehir","Beylikdüzü","Esenyurt","Kadıköy","Beşiktaş","Fatih","Ümraniye","Pendik","Arnavutköy","Eyüpsultan","Bakırköy","Maltepe","Tuzla","Çekmeköy","Şile","Çatalca","Silivri","Adalar"]);
     S.districts.forEach(d => { const el = document.createElement("div"); el.className = "dlabel" + (MAJOR.has(d.name) ? " major" : ""); el.textContent = d.name; el.addEventListener("click", ev => { ev.stopPropagation(); go("#" + d.slug); });
@@ -373,6 +434,10 @@ function initMap(){
     applyFilter(); route(true);
   });
 }
+let hlIds = [];
+function hlDistrict(name){ const m = S.map; if (!m || !m.getSource("m")) return;
+  hlIds.forEach(id => m.setFeatureState({source:"m", id}, {hover:false})); hlIds = [];
+  const d = name && S.districts.get(name); if (!d) return; hlIds = d.hoods.map(r => r.id); hlIds.forEach(id => m.setFeatureState({source:"m", id}, {hover:true})); }
 function setHover(id){ const m = S.map; if (S.hover != null) m.setFeatureState({source:"m", id:S.hover}, {hover:false}); S.hover = id; if (id != null) m.setFeatureState({source:"m", id}, {hover:true}); }
 let lastSel = [], lastIn = [];
 function paintSelection(){
@@ -394,15 +459,23 @@ function fitTo(rows){
     rings.forEach(poly => poly[0].forEach(([x,y]) => { if (!b) b = [x,y,x,y]; b[0] = Math.min(b[0],x); b[1] = Math.min(b[1],y); b[2] = Math.max(b[2],x); b[3] = Math.max(b[3],y); })); });
   if (!b) return;
   const wide = matchMedia("(min-width:901px)").matches;
-  m.fitBounds([[b[0],b[1]],[b[2],b[3]]], {padding:wide ? 70 : 36, maxZoom:15.2, duration:reduced.matches ? 0 : 1100, essential:true});
+  m.fitBounds([[b[0],b[1]],[b[2],b[3]]], {padding:wide ? 70 : {top:70, left:20, right:20, bottom:Math.round(innerHeight * (S.sel ? .6 : .34)) + 12}, maxZoom:15.2, duration:reduced.matches ? 0 : 1100, essential:true});
 }
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ===== Panel ===== */
 function stat(v, label){ return `<div class="stat"><b>${v}</b><span>${esc(label)}</span></div>`; }
-function projCards(list, n = 6){
-  return list.slice(0, n).map(p => `<button type="button" class="pc" data-go="#project/${esc(p.id)}"><i class="gdot"></i><span class="pcb"><b dir="ltr">${esc(clean(p.name))}</b><span class="row"><span dir="ltr">${esc(clean(p.hood || p.district))}</span><strong>${p.fromUSD ? esc(t("from")) + " " + esc(money(p.fromUSD)) : esc(t("price_req"))}</strong></span></span></button>`).join("")
+function projCards(list, n = 4){
+  const used = new Set();
+  return list.slice(0, n).map(p => { const all = window.AREAS ? AREAS.projectWhy(p, null, L, 5) : []; const why = all.find(x => !used.has(x)) || all[0] || ""; used.add(why);
+    return `<button type="button" class="pc" data-go="#project/${esc(p.id)}"><span class="pph" aria-hidden="true"></span><span class="pcb"><b dir="ltr">${esc(clean(p.name))}</b><span class="row"><span dir="ltr">${esc(clean(p.hood || p.district))}</span><strong>${p.fromUSD ? esc(t("from")) + " " + esc(money(p.fromUSD)) : esc(t("price_req"))}</strong></span>${why ? `<span class="pwhy">${esc(why)}</span>` : ""}</span></button>`; }).join("")
     + (list.length > n ? `<p class="empty">${esc(t("and_more",{n:list.length - n}))}</p>` : "");
+}
+// Why this area (3 short points) and what it is best for
+function whyBlock(d, title){
+  const pts = window.AREAS ? AREAS.points(d.name, L) : [], g = window.AREAS ? AREAS.goals(d.name, d.projects) : [];
+  return `${pts.length ? `<div class="why"><h3>${esc(title || t("why_area",{x:d.name}))}</h3><ul>${pts.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${g.length ? `<div class="best"><span>${esc(AREAS.goalLabel("best", L))}</span>${g.map(x => `<span class="tag goal">${esc(AREAS.goalLabel(x, L))}</span>`).join("")}</div>` : ""}`;
 }
 const STATUS = s => /^sold/i.test(s) ? "st_sold" : /^resale/i.test(s) ? "st_resale" : /pre/i.test(s) ? "st_pre" : /selling/i.test(s) ? "st_selling" : "";
 function renderProject(p){
@@ -417,7 +490,7 @@ function renderProject(p){
       ${p.acc && p.acc !== "exact" ? `<p class="approxnote">${esc(t(p.acc === "hood" ? "approx_hood" : "approx_district"))}</p>` : ""}
       <div class="pacts"><button class="btn" type="button" data-ask="${esc(p.id)}">${esc(t("ask_proj"))}</button>${d ? `<button class="btn ghost" type="button" data-go="#${d.slug}">${esc(t("back_to",{x:d.name}))}</button>` : ""}</div>
     </div>`;
-  document.title = `${clean(p.name)} · Istanbul Neighbourhood Explorer`;
+  document.title = `${clean(p.name)} · Foresight`; setSheet(true);
 }
 function aboutBlock(d){
   const txt = S.profiles[d.name]; if (!txt) return "";
@@ -425,49 +498,48 @@ function aboutBlock(d){
 }
 function renderOverview(){
   const groups = [["european", t("side_eu"), "eu"], ["asian", t("side_as"), "as"]];
-  const nP = [...S.districts.values()].reduce((a,d) => a + d.projects.length, 0);
-  $("#detail").innerHTML = `<p class="hint"><i class="gdot"></i>${esc(t("pins_hint"))}</p><div class="stats">${stat(nf(S.districts.size), t("st_districts"))}${stat(nf(S.rows.length), t("st_hoods"))}${stat(`<em class="g">${nf(nP)}</em>`, t("avail_short"))}</div>
-    <div class="dlist">${groups.map(([side, label, cls]) => `<div><h3><i class="dot ${cls}"></i>${esc(label)}</h3><div class="chips">${[...S.districts.values()].filter(d => d.side === side && (S.filter === "all" || S.filter === side || (S.filter === "proj" && d.projects.length))).sort((a,b) => a.name.localeCompare(b.name,"tr")).map(d => `<button type="button" data-go="#${d.slug}">${esc(d.name)} <small>${d.projects.length ? "● " : ""}${d.hoods.length}</small></button>`).join("")}</div></div>`).join("")}</div>`;
-  document.title = "Istanbul Neighbourhood Explorer";
+  $("#detail").innerHTML = `<p class="hint"><i class="gdot"></i>${esc(t("pins_hint"))}</p>
+    <div class="dlist">${groups.map(([side, label, cls]) => `<div><h3><i class="dot ${cls}"></i>${esc(label)}</h3><div class="chips">${[...S.districts.values()].filter(d => d.side === side && (S.filter === "all" || S.filter === side || (S.filter === "proj" && d.projects.length))).sort((a,b) => a.name.localeCompare(b.name,"tr")).map(d => `<button type="button" data-go="#${d.slug}" data-hl="${esc(d.name)}">${esc(d.name)}${d.projects.length ? ` <small class="n">${d.projects.length}</small>` : ""}</button>`).join("")}</div></div>`).join("")}</div>`;
+  document.title = "Istanbul neighbourhoods · Foresight";
+  setSheet(false);
 }
 function renderDistrict(d){
+  const others = (S.otherByDistrict.get(d.name)||[]).length;
   $("#detail").innerHTML = `<div class="crumb"><button type="button" data-go="#">${esc(t("all_districts"))}</button></div>
-    <div><span class="kicker">${esc(t("district"))}</span><h2>${esc(d.name)}</h2></div>
-    <div class="tags"><span class="tag"><i class="dot ${d.side === "asian" ? "as" : "eu"}"></i>${esc(t(d.side === "asian" ? "side_as" : "side_eu"))}</span></div>
-    <div class="stats">${stat(nf(d.hoods.length), t("n_hoods"))}${stat(nf(d.area, d.area < 10 ? 1 : 0) + " km²", t("area"))}${stat(`<em class="g">${nf(d.projects.length)}</em>`, t("avail_short"))}</div>
-    ${aboutBlock(d)}
-    <div class="plist"><h3>${esc(t("proj_district",{x:d.name}))}</h3>${d.projects.length ? projCards(d.projects) : `<p class="empty">${esc(t("proj_none"))}</p>`}${(S.otherByDistrict.get(d.name)||[]).length ? `<p class="empty"><i class="odot"></i> ${esc(t("other_n",{n:S.otherByDistrict.get(d.name).length}))}</p>` : ""}</div>
-    <button class="btn" type="button" data-area="${esc(d.name)}">${esc(t("ask_area",{x:d.name}))}</button>
-    <div><h3 style="font:600 .95rem var(--f-body);margin-bottom:8px">${esc(t("hoods_in",{x:d.name}))}</h3><div class="chips">${d.hoods.map(r => `<button type="button" data-go="#${r.slug}">${esc(r.name)}</button>`).join("")}</div></div>`;
-  document.title = `${d.name} · Istanbul Neighbourhood Explorer`;
+    <div class="head"><h2>${esc(d.name)}</h2><span class="tag"><i class="dot ${d.side === "asian" ? "as" : "eu"}"></i>${esc(t(d.side === "asian" ? "side_as" : "side_eu"))}</span></div>
+    ${whyBlock(d)}
+    <div class="plist"><h3>${esc(t("proj_district",{x:d.name}))}</h3>${d.projects.length ? projCards(d.projects) : `<p class="empty">${esc(t("proj_none"))}</p>`}${others ? `<p class="empty small"><i class="odot"></i> ${esc(t("other_n",{n:others}))}</p>` : ""}</div>
+    <button class="btn wide" type="button" data-area="${esc(d.name)}">${esc(t("ask_area2"))}</button>
+    <details class="more"><summary>${esc(t("hoods_in",{x:d.name}))} (${d.hoods.length})</summary><div class="chips">${d.hoods.map(r => `<button type="button" data-go="#${r.slug}">${esc(r.name)}</button>`).join("")}</div></details>`;
+  document.title = `${d.name} · Foresight`;
+  setSheet(true);
 }
 function renderHood(r){
-  const d = S.districts.get(r.district), here = d.projects.filter(p => p._mid === r.id || (p._hoods||[]).includes(r.id));
+  const d = S.districts.get(r.district), here = d.projects.filter(p => p._mid === r.id || (p._hoods||[]).includes(r.id)), list = here.length ? here : d.projects;
   $("#detail").innerHTML = `<div class="crumb"><button type="button" data-go="#">${esc(t("all_districts"))}</button><span>›</span><button type="button" data-go="#${d.slug}">${esc(d.name)}</button></div>
-    <div><span class="kicker">${esc(t("hood"))}</span><h2>${esc(r.name)}</h2></div>
-    <div class="tags"><span class="tag">${esc(d.name)}</span><span class="tag"><i class="dot ${r.side === "asian" ? "as" : "eu"}"></i>${esc(t(r.side === "asian" ? "side_as" : "side_eu"))}</span></div>
-    <div class="stats">${stat(nf(r.area, r.area < 10 ? 2 : 1) + " km²", t("area"))}${stat(nf(r.taksim, 1) + " km", t("taksim"))}${stat(`<em class="g">${nf(here.length)}</em>`, t("avail_here"))}</div>
-    <p class="empty">${esc(t("pitches",{n:nf(Math.round(r.area / .00714))}))} · ${esc(t("taksim"))}: ${esc(t("taksim_v",{n:nf(r.taksim,1)}))} (${esc(t("straight"))})</p>
-    ${r.nb.length ? `<div><h3 style="font:600 .95rem var(--f-body);margin-bottom:8px">${esc(t("nbs"))}</h3><div class="chips">${r.nb.map(i => S.rows[i]).map(n => `<button type="button" data-go="#${n.slug}">${esc(n.name)}${n.district !== r.district ? ` <small>${esc(n.district)}</small>` : ""}</button>`).join("")}</div></div>` : ""}
-    ${aboutBlock(d)}
-    <div class="plist"><h3>${esc(here.length ? t("proj_here",{x:r.name}) : t("proj_district",{x:d.name}))}</h3>${(here.length ? here : d.projects).length ? projCards(here.length ? here : d.projects) : `<p class="empty">${esc(t("proj_none"))}</p>`}</div>
-    <button class="btn" type="button" data-area="${esc(d.name)}" data-hood="${esc(r.name)}">${esc(t("ask_area",{x:r.name}))}</button>`;
-  document.title = `${r.name}, ${d.name} · Istanbul Neighbourhood Explorer`;
+    <div class="head"><h2>${esc(r.name)}</h2><span class="tag"><i class="dot ${r.side === "asian" ? "as" : "eu"}"></i>${esc(d.name)}</span></div>
+    <p class="facts1">${esc(t("taksim"))}: ${esc(t("taksim_v",{n:nf(r.taksim,1)}))} · ${esc(nf(r.area, r.area < 10 ? 1 : 0))} km²</p>
+    ${whyBlock(d, t("why_area",{x:d.name}))}
+    <div class="plist"><h3>${esc(here.length ? t("proj_here",{x:r.name}) : t("proj_district",{x:d.name}))}</h3>${list.length ? projCards(list) : `<p class="empty">${esc(t("proj_none"))}</p>`}</div>
+    <button class="btn wide" type="button" data-area="${esc(d.name)}" data-hood="${esc(r.name)}">${esc(t("ask_area2"))}</button>
+    ${r.nb.length ? `<details class="more"><summary>${esc(t("nbs"))} (${r.nb.length})</summary><div class="chips">${r.nb.map(i => S.rows[i]).map(n => `<button type="button" data-go="#${n.slug}">${esc(n.name)}${n.district !== r.district ? ` <small>${esc(n.district)}</small>` : ""}</button>`).join("")}</div></details>` : ""}`;
+  document.title = `${r.name}, ${d.name} · Foresight`;
+  setSheet(true);
 }
-
+/* Phones: the guide is a bottom sheet over the map. It peeks when nothing is picked and opens when you tap an area. */
+function setSheet(open){ const sd = $("#side"); sd.classList.toggle("open", !!open); const h = $("#sheetBtn"); if (h) h.setAttribute("aria-expanded", String(!!open)); if (open) sd.scrollTop = 0; }
 /* ===== Routing: #district or #district/neighbourhood, so every place has a link to share ===== */
 function go(hash){ if (location.hash === hash || (hash === "#" && !location.hash)) route(); else location.hash = hash === "#" ? "" : hash; }
 function route(first){
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("project/") && projById(h.slice(8))){ const p = projById(h.slice(8)), x = S.pins.find(q => q.p === p); S.sel = null; renderProject(p); highlightPins(new Set([p.id]));
     if (S.map && x) S.map.flyTo({center:[x.lng, x.lat], zoom:Math.max(S.map.getZoom(), 14.2), duration:reduced.matches ? 0 : 1000, essential:true});
-    paintSelection(); if (!first && !matchMedia("(min-width:901px)").matches) $("#detail").scrollIntoView({behavior:reduced.matches ? "auto" : "smooth", block:"start"}); return; }
+    paintSelection(); return; }
   highlightPins(null);
   if (h && S.bySlug.has(h)){ const r = S.bySlug.get(h); S.sel = {type:"m", r}; renderHood(r); fitTo([r]); }
   else if (h && [...S.districts.values()].some(d => d.slug === h)){ const d = [...S.districts.values()].find(d => d.slug === h); S.sel = {type:"d", d}; renderDistrict(d); fitTo(d.hoods); }
   else { S.sel = null; renderOverview(); if (!first && S.map) S.map.fitBounds([[28.55,40.84],[29.45,41.26]], {padding:20, duration:reduced.matches ? 0 : 900}); }
   paintSelection();
-  if (!first && !matchMedia("(min-width:901px)").matches && S.sel) $("#detail").scrollIntoView({behavior:reduced.matches ? "auto" : "smooth", block:"start"});
 }
 addEventListener("hashchange", () => route());
 
@@ -516,7 +588,11 @@ function openChat(msg){
 function closeChat(){ $("#panel").classList.remove("open"); $("#fab").classList.remove("hide"); document.body.style.overflow = ""; }
 $("#fab").onclick = () => openChat({type:"iha-focus"}); $("#close").onclick = closeChat;
 addEventListener("keydown", e => { if (e.key === "Escape" && $("#panel").classList.contains("open")) closeChat(); });
+$("#side").addEventListener("mouseover", e => { const c = e.target.closest("[data-hl]"); hlDistrict(c ? c.dataset.hl : null); });
+$("#side").addEventListener("focusin", e => { const c = e.target.closest("[data-hl]"); hlDistrict(c ? c.dataset.hl : null); });
+$("#side").addEventListener("mouseleave", () => hlDistrict(null));
 $("#side").addEventListener("click", e => {
+  if (e.target.closest("#sheetBtn")) return setSheet(!$("#side").classList.contains("open"));
   const g = e.target.closest("[data-go]"); if (g) return go(g.dataset.go);
   const a = e.target.closest("[data-ask]"); if (a) return openChat({type:"iha-project", id:a.dataset.ask});
   const ar = e.target.closest("[data-area]"); if (ar){ const d = S.districts.get(ar.dataset.area); openChat({type:"iha-area", district:ar.dataset.area, hood:ar.dataset.hood || "", side:d ? d.side : ""}); }
